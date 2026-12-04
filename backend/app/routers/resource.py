@@ -78,7 +78,7 @@ def export_entries(
     )
 
 
-@router.get("/{module}/{entry_id}", response_model=dict)
+@router.get("/{module}/{entry_id:int}", response_model=dict)
 def get_entry(module: str, entry_id: int) -> dict[str, Any]:
     service = require_service(module)
     entry = service.get_entry(entry_id)
@@ -164,5 +164,5 @@ def create_entry(module: str, payload: EntryPayload) -> ActionResult:
 @router.post("/{module}/{entry_id}/actions", response_model=ActionResult)
 def run_action(module: str, entry_id: int, payload: ActionPayload) -> ActionResult:
     service = require_service(module)
-    entry, message = service.run_action(entry_id, payload.action.strip())
+    entry, message = service.run_action(entry_id, payload.action.strip(), payload.remark)
     return ActionResult(ok=entry is not None, message=message, entry=entry)

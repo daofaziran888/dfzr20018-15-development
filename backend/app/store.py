@@ -104,6 +104,13 @@ class Store:
             ref_value = values.get(field)
             if ref_value and isinstance(ref_value, str) and ref_value.strip():
                 target = self.find_by_field(target_module, "登记编号", ref_value)
+                if target is None and target_module == "plot":
+                    # 巡田验收子系统自有地块档案（PTL-PLOT-* 及东/南/西/北别名）
+                    # 同样视为合法地块引用，避免与主地块台账的编号体系冲突。
+                    from app.services.patrol import patrol_domain
+
+                    if patrol_domain.resolve_plot(ref_value):
+                        continue
                 if target is None:
                     errors.append(f"{field}={ref_value} 在 {target_module} 模块中不存在")
         return errors

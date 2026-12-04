@@ -22,6 +22,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from app.patrol_seed import PATROL_ACCEPTANCE_SEED
+
 # 引用ID常量，保证跨模块数据一致性
 SS1, SS2, SS3 = "SS-001", "SS-002", "SS-003"      # 种源
 P1, P2, P3 = "PLOT-001", "PLOT-002", "PLOT-003"    # 地块
@@ -382,4 +384,7 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
          "生效版本": "V1.0", "备注说明": "漳县2号地块当归产量预估",
          "关联采收批次": H3, "关联地块": P3},
     ],
+    # ⓭ 巡田验收汇单：本轮巡田批量确认、成熟核对回执、样片争议、批准范围与开工联动
+    # （聚合文档集合，kind 区分地块/轮次/观测/凭据/样片/更正/批准/汇单/回执/锁/开工等）
+    "patrol_acceptance": PATROL_ACCEPTANCE_SEED,
 }

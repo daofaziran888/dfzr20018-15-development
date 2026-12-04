@@ -20,6 +20,11 @@ from app.services.shipment import ShipmentService
 from app.services.return_order import ReturnOrderService
 from app.services.price_trend import PriceTrendService
 from app.services.annual_output import AnnualOutputService
+from app.services.patrol import PatrolAcceptanceService
+
+# 巡田验收汇单的主模块键为 patrol_acceptance；patrol_sheet 作为同义键注册，
+# 方便按「汇单」命名习惯走通用资源路由 /api/patrol_sheet。
+patrol_acceptance_service = PatrolAcceptanceService()
 
 SERVICES: dict[str, BaseModuleService] = {
     "seed_source": SeedSourceService(),
@@ -40,6 +45,8 @@ SERVICES: dict[str, BaseModuleService] = {
     "return_order": ReturnOrderService(),
     "price_trend": PriceTrendService(),
     "annual_output": AnnualOutputService(),
+    "patrol_acceptance": patrol_acceptance_service,
+    "patrol_sheet": patrol_acceptance_service,
 }
 
 
